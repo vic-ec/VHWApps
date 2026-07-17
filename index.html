@@ -50,6 +50,7 @@
       min-height: 100vh;
       font-size: 14px;
       line-height: 1.5;
+      padding-bottom: 28px;
     }
 
     /* ── TOPBAR ── */
@@ -396,9 +397,11 @@
       margin-left: auto; margin-right: auto;
     }
     .page-disclaimer a { color: inherit; text-decoration: underline; }
-    .page-version {
-      text-align: center; padding-top: 10px; font-size: 10px;
-      color: var(--text-muted); font-family: 'Outfit', sans-serif; opacity: 0.6;
+    .page-footer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
+      text-align: center; padding: 4px 0; font-size: 11px;
+      color: var(--text-muted); font-family: 'Outfit', sans-serif;
+      background: var(--bg); border-top: 1px solid var(--border);
     }
     .unsaved-warning {
       text-align: center; margin: 8px 0 0;
@@ -530,8 +533,6 @@
       This tool is not officially endorsed by the NDoH or WCG.
     </div>
 
-    <div class="page-version">v16.07.2026</div>
-
   </div>
 
   <!-- Engines first, then modules, then init -->
@@ -555,6 +556,8 @@
       ChecklistCore.render('checklist-container');
     });
   </script>
+
+  <footer class="page-footer">&copy; vic-ec &nbsp;&middot;&nbsp; v16.07.2026</footer>
 
 </body>
 </html>
