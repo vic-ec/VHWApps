@@ -433,9 +433,12 @@ window.App = (() => {
     });
     ['back', 'back-below'].forEach(id => $(id).addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); }));
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => $('clear-dialog').showModal()));
-    $('license-open').addEventListener('click', () => $('license-dialog').showModal());
-    // A press outside the box closes it too
-    $('license-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget && !inBox(e)) e.currentTarget.close(); });
+    ['license', 'privacy'].forEach(name => {
+      const box = $(`${name}-dialog`);
+      $(`${name}-open`).addEventListener('click', () => box.showModal());
+      // A press outside the box closes it too
+      box.addEventListener('click', (e) => { if (e.target === box && !inBox(e)) box.close(); });
+    });
     $('clear-dialog').addEventListener('close', () => {
       if ($('clear-dialog').returnValue === 'clear') clearAll();
       $('clear-dialog').returnValue = '';

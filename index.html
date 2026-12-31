@@ -18,6 +18,7 @@
       <symbol id="i-tube" viewBox="0 0 24 24"><path d="M8 3h8M9.5 3v14.5a2.5 2.5 0 0 0 5 0V3M9.5 11h5"/></symbol>
       <symbol id="i-ambulance" viewBox="0 0 24 24"><path d="M2.5 17V6.5h11V17M13.5 9.5h4l4 4V17h-2M8.5 17h6.5M2.5 17h2M8 9v5M5.5 11.5h5"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
       <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4.5H5.5v16h13v-16H15M9 3h6v3.5H9zM8.5 11h7M8.5 15h4.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10V5.6Z"/><path d="m8.4 12 2.6 2.6 4.8-5.2"/></symbol>
       <symbol id="i-parking" viewBox="0 0 24 24"><path d="M9 19.5v-15h4.5a4.25 4.25 0 0 1 0 8.5H9" stroke-width="2.8"/></symbol>
       <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 2.5-6.5 6-11zM9.2 14.5a2.9 2.9 0 0 0 2.8 2.8"/></symbol>
       <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4.5h18v11.5H3zM9 20h6M12 16v4"/></symbol>
@@ -71,7 +72,7 @@
           <div id="submit-area" hidden>
             <p id="submit-error" class="error" role="alert"></p>
             <button type="submit" class="button big">Create my forms and emails</button>
-            <p class="privacy">Your data is safe. This page never sends or saves what you type. Your details appear only in the forms and emails it creates for you. Please delete the forms from your computer once you’re finished.</p>
+            <button type="button" id="privacy-open" class="text-button privacy" aria-haspopup="dialog"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>Your data is safe</button>
           </div>
         </form>
         <button type="button" class="text-button" data-clear>Clear everything</button>
@@ -114,6 +115,15 @@
         <button value="keep" class="button quiet" autofocus>Keep my details</button>
         <button value="clear" class="button danger">Clear everything</button>
       </div>
+    </form>
+  </dialog>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="privacy-title">Your data is safe</h2>
+      <p>This page never sends or saves what you type. Your details appear only in the forms and emails it creates for you.</p>
+      <p>Please delete the forms from your computer once you’re finished.</p>
     </form>
   </dialog>
 

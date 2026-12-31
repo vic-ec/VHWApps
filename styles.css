@@ -138,7 +138,8 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 .text-button { font: inherit; background: none; border: 0; padding: 10px 0; color: var(--sign); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 #submit-area .button { width: 100%; }   /* as wide as a full-row question, at every screen size */
 #submit-error:not(:empty) { margin-bottom: 14px; }
-.privacy { margin-top: 14px; color: var(--soft); }
+.privacy { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; }
+.privacy .icon { flex: none; width: 26px; height: 26px; color: var(--good); }
 
 /* ── Summary ── */
 #pack-panel { background: #eaf2f8; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
@@ -213,7 +214,8 @@ dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
 .help { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -8px; padding: 0; background: none; border: 0; cursor: pointer; vertical-align: middle; }
 .help span { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--sign); border-radius: 50%; color: var(--sign); font: 600 .8125rem/1 Barlow, Arial, sans-serif; }
 .help:hover span { background: var(--sign); color: #fff; }
-#license-dialog h2 { padding-right: 36px; }
+dialog .close ~ h2 { padding-right: 36px; }
+dialog p + p { margin-top: 10px; }
 .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--soft); font: 400 1.75rem/1 Arial, sans-serif; cursor: pointer; }
 .close:hover { background: #eaf2f8; color: var(--ink); }
 
