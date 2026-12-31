@@ -5,7 +5,11 @@ App.register({
   title: 'WCG IT Network Access',
   summary: 'Windows login, WCG email and internet access',
   icon: 'monitor',
-  link: { url: 'https://itsm-itsr.westerncape.gov.za', label: 'Open the WCG IT Service Portal' },
+  link: {
+    url: 'https://itsm-itsr.westerncape.gov.za',
+    label: 'Open the WCG IT Service Portal',
+    warning: 'First time users can register with personal email addresses.',
+  },
 });
 
 App.register({
