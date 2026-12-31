@@ -31,6 +31,6 @@
     getFile: (userData) => ParkingDisc.pdf(details(userData.mobile)),
     pdfLabel: 'parking disc',
     pdfName: (u) => `VHW_Parking_Disc_${u.surname}_${u.name}.pdf`,
-    pdfHint: 'Print it at “Actual size” or 100%, then cut along the border.',
+    pdfHint: 'Print it at “Actual size” or 100%, then cut along the border. When parking on hospital premises, ensure the disc is visible at all times on your dashboard.',
   });
 })();
