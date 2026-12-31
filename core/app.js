@@ -67,6 +67,10 @@ window.App = (() => {
         el('span', { className: 'tick' }));
       $(m.link ? 'board-links' : 'board-forms').append(row);
     });
+    $('pick-all-links').addEventListener('change', (e) => {
+      modules.filter(m => m.link).forEach(m => (e.target.checked ? chosen.add(m.id) : chosen.delete(m.id)));
+      update();
+    });
   }
 
   function buildForm() {
@@ -138,6 +142,11 @@ window.App = (() => {
       $(`pick-${m.id}`).checked = on;
       $(`${m.link ? 'link' : 'extra'}-${m.id}`).hidden = !on;
     });
+
+    // Ticked when every website is chosen, a dash when only some are
+    const allLinks = modules.filter(m => m.link).length;
+    $('pick-all-links').checked = links.length === allLinks;
+    $('pick-all-links').indeterminate = links.length > 0 && links.length < allLinks;
 
     const active = new Map(questions(forms).map(q => [q.field.id, q.required]));
     SHARED.forEach(f => {
