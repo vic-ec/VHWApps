@@ -349,7 +349,7 @@ window.App = (() => {
         el('li', {}, open),
         el('li', { className: 'attach' },
           el('p', {}, el('strong', { textContent: 'Attach the file yourself, then press Send. ' }),
-            'It can’t be added for you. Look in your downloads for ', el('span', { className: 'file', textContent: fileName }))),
+            'Look in your downloads for ', el('span', { className: 'file', textContent: fileName }))),
       ];
 
     const extras = el('div', { className: 'extras' });
