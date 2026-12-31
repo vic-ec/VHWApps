@@ -21,7 +21,14 @@ App.register({
   title: 'HECTIS',
   summary: 'Hospital Emergency Care Tracking Information System',
   icon: 'board',
-  link: { url: 'https://hectis-user-reg.westerncape.gov.za/ords/r/user_reg/a123/31', label: 'Open the HECTIS registration portal' },
+  link: {
+    url: 'https://hectis-user-reg.westerncape.gov.za/ords/r/user_reg/a123/31',
+    label: 'Open the HECTIS registration portal',
+    guide: {
+      url: 'https://westerncape-my.sharepoint.com/:b:/r/personal/paul_xafis_westerncape_gov_za/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fpaul%5Fxafis%5Fwesterncape%5Fgov%5Fza%2FDocuments%2FThe%20Vic%20Microsoft%20Sway%20Project%2FAdmin%20Essentials%2FHECTIS%2FHECTIS%20User%20Registration%20Guide%20V1%2E5%2Epdf&parent=%2Fpersonal%2Fpaul%5Fxafis%5Fwesterncape%5Fgov%5Fza%2FDocuments%2FThe%20Vic%20Microsoft%20Sway%20Project%2FAdmin%20Essentials%2FHECTIS&share=cQqYIxpGTfpCT4UwRgYchbOVEgUDHV2FhwmcGz4uqLTI%5FZYQxQ',
+      label: 'Read the HECTIS How To Guide (PDF)',
+    },
+  },
 });
 
 App.register({

@@ -15,6 +15,11 @@ window.App = (() => {
     return span;
   };
 
+  // A help file for a website, where there is one
+  const guide = (m) => (m.link.guide
+    ? [el('p', {}, el('a', { href: m.link.guide.url, target: '_blank', rel: 'noopener', textContent: m.link.guide.label }))]
+    : []);
+
   const picked = () => modules.filter(m => chosen.has(m.id));
   const pickedForms = () => picked().filter(m => !m.link);
   const pickedLinks = () => picked().filter(m => m.link);
@@ -73,7 +78,8 @@ window.App = (() => {
           el('div', {},
             el('h3', { textContent: m.title }),
             ...(m.link.warning ? [el('p', { className: 'warning', textContent: m.link.warning })] : []),
-            el('a', { href: m.link.url, target: '_blank', rel: 'noopener', textContent: m.link.label })));
+            el('a', { href: m.link.url, target: '_blank', rel: 'noopener', textContent: m.link.label }),
+            ...guide(m)));
         $('links-list').append(item);
         return;
       }
@@ -216,7 +222,8 @@ window.App = (() => {
     return el('article', { className: 'pack-item' }, packHead(m),
       ...(m.link.warning ? [el('p', { className: 'warning', textContent: m.link.warning })] : []),
       el('p', { textContent: 'This one is not in your forms. Apply for it on their website.' }),
-      el('a', { className: 'button quiet', href: m.link.url, target: '_blank', rel: 'noopener', textContent: m.link.label }));
+      el('a', { className: 'button quiet', href: m.link.url, target: '_blank', rel: 'noopener', textContent: m.link.label }),
+      ...guide(m));
   }
 
   function packItem(m, data) {
