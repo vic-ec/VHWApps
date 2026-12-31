@@ -186,6 +186,7 @@ window.App = (() => {
     $('jump-count').textContent = `${count} item${count > 1 ? 's' : ''} chosen`;
     $('jump-button').textContent = forms.length ? 'Fill in my details' : 'See the links';
     $('jump').hidden = count === 0 || document.body.dataset.view === 'pack' || workInView;
+    $('pack-menu').classList.toggle('away', !workInView);   // never at the same time as the bar above
   }
 
   // "Your pack" beside the form. A form that is ready can be created on its own, before the rest.
@@ -201,14 +202,22 @@ window.App = (() => {
       return made.has(m.id) ? { m, state: 'Form created', ready: true, action: 'Open it again' }
         : { m, state: 'Ready', ready: true, action: 'Create form' };
     });
+    const forms = items.filter(i => !i.m.link);
+    $('pack-toggle').textContent = `Your pack: ${forms.length
+      ? `${forms.filter(i => i.ready).length} of ${forms.length} ready`
+      : `${items.length} item${items.length > 1 ? 's' : ''}`}`;
+
     // Redraw only on a real change, so a button never vanishes while someone is pressing it
     const now = JSON.stringify(items.map(({ m, ...rest }) => [m.id, rest]));
     if (now === summaryShown) return;
     summaryShown = now;
     const scrolled = $('summary-list').scrollTop;
     $('summary-list').replaceChildren(...items.map(({ m, state, ready, waiting, changed, action }) => {
-      const body = el('div', {}, el('strong', { textContent: m.title }));
-      if (state) body.append(el('span', { textContent: state }));
+      const go = el('button', { type: 'button', className: 'go' },
+        el('span', { className: 'long', textContent: m.title }), el('span', { className: 'short', textContent: m.short || m.title }));
+      go.addEventListener('click', () => goTo(m));
+      const body = el('div', {}, el('strong', {}, go));
+      if (state) body.append(el('span', { className: 'state', textContent: state }));
       if (changed) body.append(el('p', { className: 'changed', textContent: 'You changed your details after creating this form. The one you have is out of date.' }));
       if (action) {
         const button = el('button', { type: 'button', className: 'button small', textContent: action });
@@ -219,6 +228,24 @@ window.App = (() => {
       return el('li', { className: ready ? 'ready' : waiting ? 'waiting' : '' }, icon(m.icon), body);
     }));
     $('summary-list').scrollTop = scrolled;
+  }
+
+  // To the first question an item still needs, or to its own part of the page
+  function goTo(m) {
+    openMenu(false);
+    const next = m.link ? null : questions([m]).find(q => problem(q.field, q.required));
+    if (next) {
+      $(next.field.id).focus({ preventScroll: true });
+      $(`field-${next.field.id}`).scrollIntoView({ block: 'center' });
+    } else {
+      $(`${m.link ? 'link' : 'extra'}-${m.id}`).scrollIntoView({ block: 'center' });
+    }
+  }
+
+  // On a phone "Your pack" is a floating button that opens the list. On a wide screen it is always open.
+  function openMenu(open) {
+    $('pack-menu').classList.toggle('open', open);
+    $('pack-toggle').setAttribute('aria-expanded', String(open));
   }
 
   let workInView = false;
@@ -250,6 +277,7 @@ window.App = (() => {
   }
 
   function setView(view) {
+    openMenu(false);
     document.body.dataset.view = view;
     $('form-view').hidden = view === 'pack';
     $('pack-view').hidden = view !== 'pack';
@@ -381,6 +409,13 @@ window.App = (() => {
     $('jump-button').addEventListener('click', () => {
       $('work').scrollIntoView();
       $('work').focus({ preventScroll: true });
+    });
+    $('pack-toggle').addEventListener('click', () => openMenu(!$('pack-menu').classList.contains('open')));
+    document.addEventListener('click', (e) => { if (!e.target.closest('#pack-menu')) openMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !$('pack-menu').classList.contains('open')) return;
+      openMenu(false);
+      $('pack-toggle').focus();
     });
     $('back').addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); });
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => $('clear-dialog').showModal()));

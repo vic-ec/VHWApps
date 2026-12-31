@@ -2,7 +2,7 @@
 
 App.register({
   id: 'it',
-  title: 'WCG IT Network Access',
+  title: 'WCG IT Network Access', short: 'WCG IT',
   summary: 'Windows login, WCG email and internet access',
   icon: 'monitor',
   link: {
@@ -14,7 +14,7 @@ App.register({
 
 App.register({
   id: 'pacs',
-  title: 'X-Ray / PACS',
+  title: 'X-Ray / PACS', short: 'PACS',
   summary: 'Access VHW’s image viewing and PACS system',
   icon: 'skeleton',
   link: { url: 'https://forms.office.com/r/G51c5syTNz', label: 'Open the PACS access request form' },
@@ -37,7 +37,7 @@ App.register({
 
 App.register({
   id: 'spv',
-  title: 'Single Patient Viewer',
+  title: 'Single Patient Viewer', short: 'Patient Viewer',
   summary: 'Access integrated patient records across facilities',
   icon: 'records',
   link: {

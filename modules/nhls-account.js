@@ -290,7 +290,7 @@
 
   App.register({
     id: MODULE_ID,
-    title: 'NHLS Web Results',
+    title: 'NHLS Web Results', short: 'NHLS',
     summary: 'Access lab results on NHLS TrakCare',
     icon: 'tube',
     pack: 'PDF form and email',

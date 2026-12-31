@@ -77,9 +77,12 @@
         <button type="button" class="text-button" data-clear>Clear everything</button>
       </div>
 
-      <aside aria-labelledby="summary-title">
-        <h2 id="summary-title">Your pack</h2>
-        <ul id="summary-list"></ul>
+      <aside id="pack-menu" aria-labelledby="summary-title">
+        <div id="pack-panel">
+          <h2 id="summary-title">Your pack</h2>
+          <ul id="summary-list"></ul>
+        </div>
+        <button type="button" id="pack-toggle" class="button" aria-expanded="false" aria-controls="pack-panel"></button>
       </aside>
     </div>
   </main>

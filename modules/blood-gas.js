@@ -49,7 +49,7 @@
 
   App.register({
     id: 'bloodgas',
-    title: 'Blood gas machine',
+    title: 'Blood gas machine', short: 'Blood gas',
     summary: 'Your personal login for the EC gas machine',
     icon: 'drop',
     pack: 'Email',
