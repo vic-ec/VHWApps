@@ -293,6 +293,7 @@ window.App = (() => {
       ? `Nothing has been sent yet. Work through the steps ${only ? 'below' : 'for each item below'}.`
       : 'Download it below. There is nothing to send.';
     $('back').textContent = only && pickedForms().length > 1 ? 'Back to my other forms' : 'Change my details';
+    $('back-below').textContent = only && pickedForms().length > 1 ? 'Back to my other forms' : 'Back to my forms';
     $('pack-list').replaceChildren(
       ...forms.map(m => packItem(m, data)),
       ...(only ? [] : pickedLinks().map(linkItem)));
