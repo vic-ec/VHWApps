@@ -102,7 +102,7 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 }
 .field input:focus, .field select:focus { outline: 3px solid var(--sign); outline-offset: 0; border-color: var(--sign); box-shadow: none; }
 .field input::placeholder { color: var(--soft); opacity: 1; text-transform: none; }
-.field.todo input, .field.todo select { background-color: #fff3c4; }   /* still needs an answer */
+.field.todo input, .field.todo select { background-color: #fffae8; }   /* still needs an answer */
 .field input[readonly] { background: #eef2f5; border-color: var(--line); }
 .field [aria-invalid] { border: 2px solid var(--bad); }
 .uppercase { text-transform: uppercase; }
