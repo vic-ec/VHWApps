@@ -101,6 +101,7 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230f2133' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center / 12px;
 }
 .field input:focus, .field select:focus { outline: 3px solid var(--sign); outline-offset: 0; border-color: var(--sign); box-shadow: none; }
+.field input::placeholder { color: var(--soft); opacity: 1; text-transform: none; }
 .field.todo input, .field.todo select { background-color: #fff3c4; }   /* still needs an answer */
 .field input[readonly] { background: #eef2f5; border-color: var(--line); }
 .field [aria-invalid] { border: 2px solid var(--bad); }

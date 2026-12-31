@@ -13,10 +13,10 @@ window.Fields = (() => {
     { key: 'name', id: 'f-name', label: 'First name', autocomplete: 'given-name' },
     { key: 'surname', id: 'f-surname', label: 'Surname', autocomplete: 'family-name' },
     { key: 'persal', id: 'f-persal', label: 'PERSAL number', digits: true, maxlength: 8 },
-    { key: 'mpNumber', id: 'f-mp', label: 'Registration number', optional: true, hint: 'HPCSA, SANC or MP number' },
+    { key: 'mpNumber', id: 'f-mp', label: 'Registration number', optional: true, placeholder: 'HPCSA, SANC or MP number' },
     { key: 'jobTitle', id: 'f-jobtitle', label: 'Job title', placeholder: 'Choose your job title', options: ['Intern', 'Nurse', 'Medical Officer', 'Registrar', 'Consultant'] },
     { key: 'department', id: 'f-department', label: 'Hospital department' },
-    { key: 'mobile', id: 'f-mobile', label: 'Mobile number', format: 'mobile', digits: true, maxlength: 10, type: 'tel', hint: '10 digits, for example 0831234567', autocomplete: 'tel-national' },
+    { key: 'mobile', id: 'f-mobile', label: 'Mobile number', format: 'mobile', digits: true, maxlength: 10, type: 'tel', placeholder: '10 digits, e.g. 0831234567', autocomplete: 'tel-national' },
     { key: 'email', id: 'f-email', label: 'Email address', format: 'email', type: 'email', autocomplete: 'email' },
     { key: 'supervisor', id: 'f-supervisor', label: 'Line supervisor', placeholder: 'Choose your supervisor', options: [...Object.keys(SUPERVISOR_EMAILS), ['Other', 'Someone else']] },
     { key: 'supervisorEmail', id: 'f-supervisor-email', label: 'Supervisor’s email address', format: 'email', type: 'email', autocomplete: 'off' },
@@ -45,6 +45,7 @@ window.Fields = (() => {
       });
     } else {
       control.type = field.type || 'text';
+      if (field.placeholder) control.placeholder = field.placeholder;
       if (field.maxlength) control.maxLength = field.maxlength;
       if (field.digits) control.inputMode = 'numeric';
       if (field.inputmode) control.inputMode = field.inputmode;

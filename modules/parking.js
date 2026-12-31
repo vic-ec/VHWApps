@@ -17,8 +17,8 @@
     pack: 'Parking disc',
     needs: ['name', 'surname', 'mobile'],
     extraFields: [
-      { id: 'parking-car-model', label: 'Car make and model', maxlength: 45, hint: 'For example, Toyota Corolla' },
-      { id: 'parking-plate', label: 'Number plate', maxlength: 12, uppercase: true, hint: 'For example, CA 123-456' },
+      { id: 'parking-car-model', label: 'Car make and model', maxlength: 45, placeholder: 'For example, Toyota Corolla' },
+      { id: 'parking-plate', label: 'Number plate', maxlength: 12, uppercase: true, placeholder: 'For example, CA 123-456' },
     ],
 
     // Live picture of the disc beside the fields
