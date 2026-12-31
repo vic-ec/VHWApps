@@ -23,6 +23,7 @@
 
     // Live picture of the disc beside the fields
     preview: {
+      caption: 'Preview',
       watch: ['f-mobile'],
       draw: () => ParkingDisc.svg(details(value('f-mobile'))),
     },

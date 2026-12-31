@@ -96,7 +96,7 @@ window.App = (() => {
         const picture = el('div', { className: 'preview-art', id: `preview-${m.id}` });
         const redraw = () => { picture.innerHTML = m.preview.draw(); };
         section.append(el('div', { className: 'with-preview' }, grid,
-          el('figure', { className: 'preview' }, picture)));
+          el('figure', { className: 'preview' }, picture, el('figcaption', { textContent: m.preview.caption }))));
         $('extra-fields').append(section);
         [...m.extraFields.map(f => f.id), ...m.preview.watch].forEach(id => $(id).addEventListener('input', redraw));
         redraw();
