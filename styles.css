@@ -203,7 +203,8 @@ aside h2 { margin-bottom: 12px; }
 dialog { border: 0; border-radius: 14px; padding: 26px; width: min(92vw, 440px); color: var(--ink); }
 dialog::backdrop { background: rgb(15 33 51 / .6); }
 dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
-.dialog-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.dialog-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.dialog-buttons .button { padding-inline: 8px; }
 .page-foot { border-top: 1px solid var(--line); margin-top: 24px; }
 .page-foot p { max-width: var(--wide); margin: 0 auto; padding: 20px var(--gutter) 96px; color: var(--soft); font-size: .8125rem; }
 .page-foot a { color: inherit; }
