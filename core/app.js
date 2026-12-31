@@ -168,6 +168,9 @@ window.App = (() => {
       if (active.get(f.id) === false && !value(f.id)) showProblem(f, '');
     });
 
+    // A soft tint on every question that still needs an answer
+    active.forEach((required, id) => $(`field-${id}`).classList.toggle('todo', required && !value(id)));
+
     showTally();
 
     const count = chosen.size;
@@ -193,7 +196,7 @@ window.App = (() => {
       if (m.link) return { m, state: 'Apply on their website' };
       const left = questions([m]).filter(q => problem(q.field, q.required)).length;
       const changed = made.has(m.id) && made.get(m.id) !== answers(m);
-      if (left) return { m, state: `${left} answer${left > 1 ? 's' : ''} to go`, changed };
+      if (left) return { m, state: `${left} answer${left > 1 ? 's' : ''} to go`, waiting: true, changed };
       if (changed) return { m, state: '', changed, action: 'Create form again' };
       return made.has(m.id) ? { m, state: 'Form created', ready: true, action: 'Open it again' }
         : { m, state: 'Ready', ready: true, action: 'Create form' };
@@ -202,7 +205,7 @@ window.App = (() => {
     const now = JSON.stringify(items.map(({ m, ...rest }) => [m.id, rest]));
     if (now === summaryShown) return;
     summaryShown = now;
-    $('summary-list').replaceChildren(...items.map(({ m, state, ready, changed, action }) => {
+    $('summary-list').replaceChildren(...items.map(({ m, state, ready, waiting, changed, action }) => {
       const body = el('div', {}, el('strong', { textContent: m.title }));
       if (state) body.append(el('span', { textContent: state }));
       if (changed) body.append(el('p', { className: 'changed', textContent: 'You changed your details after creating this form. The one you have is out of date.' }));
@@ -212,7 +215,7 @@ window.App = (() => {
         button.addEventListener('click', () => showPack(m));
         body.append(button);
       }
-      return el('li', { className: ready ? 'ready' : '' }, icon(m.icon), body);
+      return el('li', { className: ready ? 'ready' : waiting ? 'waiting' : '' }, icon(m.icon), body);
     }));
   }
 
