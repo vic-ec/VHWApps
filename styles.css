@@ -111,7 +111,6 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 .with-preview .grid { align-content: start; }
 .preview { justify-self: center; width: min(100%, 260px); }
 .preview svg { display: block; width: 100%; height: auto; }
-.preview figcaption { margin-top: 8px; text-align: center; color: var(--soft); }
 
 .link-item { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
 .link-item .icon, .pack-item header .icon { flex: none; width: 44px; height: 44px; padding: 7px; border-radius: 6px; background: var(--sign); color: #fff; }

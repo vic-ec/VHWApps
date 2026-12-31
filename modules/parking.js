@@ -23,7 +23,6 @@
 
     // Live picture of the disc beside the fields
     preview: {
-      caption: 'Your disc fills in as you type',
       watch: ['f-mobile'],
       draw: () => ParkingDisc.svg(details(value('f-mobile'))),
     },
