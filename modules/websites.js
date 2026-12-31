@@ -12,7 +12,7 @@ App.register({
   id: 'pacs',
   title: 'X-Ray / PACS',
   summary: 'Access VHW’s image viewing and PACS system',
-  icon: 'xray',
+  icon: 'assets/pacs-icon.png',
   link: { url: 'https://forms.office.com/r/G51c5syTNz', label: 'Open the PACS access request form' },
 });
 

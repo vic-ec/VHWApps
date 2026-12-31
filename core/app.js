@@ -10,6 +10,9 @@ window.App = (() => {
   const $ = (id) => document.getElementById(id);
   const value = (id) => $(id)?.value.trim() || '';
   const icon = (name) => {
+    if (name.includes('.')) {   // a picture file, such as assets/pacs-icon.png
+      return el('span', { className: 'icon picture' }, el('img', { src: name, alt: '' }));
+    }
     const span = el('span', { className: 'icon' });
     span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"/></svg>`;
     return span;
