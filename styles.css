@@ -206,7 +206,7 @@ dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
 }
 @media (min-width: 860px) {
   .columns { grid-template-columns: 1fr 1fr; }
-  legend { min-height: 2.5em; }
+  legend { min-height: 3.75em; }
 }
 @media (min-width: 980px) {
   #work { grid-template-columns: 1fr 290px; gap: 72px; }
