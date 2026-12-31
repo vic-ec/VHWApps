@@ -183,7 +183,7 @@ dialog::backdrop { background: rgb(15 33 51 / .6); }
 dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
 .dialog-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .page-foot { border-top: 1px solid var(--line); margin-top: 24px; }
-.page-foot p { max-width: var(--wide); margin: 0 auto; padding: 20px var(--gutter) 96px; color: var(--soft); font-size: .9375rem; }
+.page-foot p { max-width: var(--wide); margin: 0 auto; padding: 20px var(--gutter) 96px; color: var(--soft); font-size: .8125rem; }
 .page-foot a { color: inherit; }
 
 @media (min-width: 560px) {
