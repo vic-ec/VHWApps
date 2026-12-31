@@ -285,56 +285,32 @@
     doc.setPage(2); doc.setFontSize(7); doc.setTextColor(160,160,160);
     doc.text('2', W/2, 290, {align:'center'});
 
-    PDFEngine.save(doc, 'NHLS_WebResults_Application_'+userData.surname+'_'+userData.name+'.pdf');
+    return doc;
   }
 
-  function renderExtraFields() {
-    const div = document.createElement('div');
-    div.innerHTML = `
-      <div class="form-row">
-        <div class="form-group">
-          <label>ID Number</label>
-          <input type="text" id="nhls-id" />
-        </div>
-        <div class="form-group">
-          <label>Office Telephone Number</label>
-          <input type="text" id="nhls-office-phone" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>HPCSA / Nursing Council Registered?</label>
-          <select id="nhls-registered">
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Employer</label>
-          <select id="nhls-employer">
-            <option value="Dept of Health">Department of Health (WCG)</option>
-            <option value="NHLS">NHLS</option>
-            <option value="Correctional Services">Correctional Services</option>
-            <option value="SANDF">SANDF</option>
-            <option value="Private">Private</option>
-            <option value="Clinical Trials">Clinical Trials</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
-    `;
-    return div;
-  }
-
-  function getEmailLink(userData) {
-    return EmailEngine.generateSupervisorMailtoLink({
-      module: 'nhls', userData, itemLabel: 'NHLS Web Results', adminEmail: 'nhls-admin@nhls.ac.za',
-    });
-  }
-
-  ChecklistCore.register({
-    id: MODULE_ID, title: 'NHLS Web Results', shortTitle: 'NHLS',
-    description: 'National Health Laboratory Service — WWDISA & TrakCare Lab web results access for requesting clinicians',
-    icon: '🔬', generatePDF, renderExtraFields, getEmailLink
+  App.register({
+    id: MODULE_ID,
+    title: 'NHLS Web Results',
+    summary: 'Lab results on WWDISA and TrakCare',
+    icon: 'tube',
+    pack: 'PDF form and email',
+    needs: ['title', 'name', 'surname', 'persal', 'jobTitle', 'mpNumber', 'mobile', 'email', 'supervisor', 'supervisorEmail'],
+    extraFields: [
+      { id: 'nhls-registered', label: 'Registered with HPCSA or SANC?', options: ['Yes', 'No'], value: 'Yes' },
+      {
+        id: 'nhls-employer', label: 'Employer', value: 'Dept of Health',
+        options: [['Dept of Health', 'Department of Health (WCG)'], 'NHLS', 'Correctional Services', 'SANDF', 'Private', 'Clinical Trials', 'Other'],
+      },
+      { id: 'nhls-id', label: 'ID number', optional: true, inputmode: 'numeric' },
+      { id: 'nhls-office-phone', label: 'Office telephone number', optional: true, type: 'tel' },
+    ],
+    // The form itself says the registration number is mandatory for anyone registered
+    requiresToo: (value) => (value('nhls-registered') === 'Yes' ? ['mpNumber'] : []),
+    generatePDF,
+    pdfLabel: 'NHLS form',
+    pdfName: (u) => `NHLS_WebResults_Application_${u.surname}_${u.name}.pdf`,
+    getEmail: (userData) => EmailEngine.supervisorDraft({
+      userData, itemLabel: 'NHLS Web Results', adminEmail: 'nhls-admin@nhls.ac.za',
+    }),
   });
 })();

@@ -37,8 +37,11 @@
         doc.setFontSize(fontSize);
         doc.setFont('helvetica', bold ? 'bold' : 'normal');
         doc.setTextColor(...color);
+        // Long email addresses shrink to stay inside their box
+        const textW = doc.getTextWidth(String(text)), roomW = w - 3.5;
+        if (textW > roomW) doc.setFontSize(fontSize * roomW / textW);
         const tx = align === 'center' ? x + w / 2 : x + 2;
-        const ty = y + h / 2 + fontSize * 0.35;
+        const ty = y + h / 2 + fontSize * 0.125;
         doc.text(String(text), tx, ty, { align });
         doc.setTextColor(0, 0, 0);
       }
@@ -202,62 +205,32 @@
     doc.setFontSize(7); doc.setTextColor(150,150,150);
     doc.text('eCCR Access Change Control Form', W/2, y+4, { align:'center' });
 
-    PDFEngine.save(doc, `eCCR_Access_Request_${userData.surname}_${userData.name}.pdf`);
+    return doc;
   }
 
-  function renderExtraFields() {
-    const div = document.createElement('div');
-    div.innerHTML = `
-      <div class="form-row">
-        <div class="form-group">
-          <label>Request Type</label>
-          <select id="eccr-req-type">
-            <option value="Register">Register (new access)</option>
-            <option value="Revise">Revise (change access)</option>
-            <option value="Disable">Disable (remove access)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>eCCR Role</label>
-          <select id="eccr-role">
-            <option value="">— Select —</option>
-            <option>Junior Clinician</option>
-            <option>Senior Clinician</option>
-            <option>Case Manager</option>
-            <option>Ward Clerk</option>
-            <option>Allied Health Worker</option>
-            <option>Clinical Nurse Pract.</option>
-            <option>External User</option>
-            <option>Internal Auditor</option>
-            <option>Administrator</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Start Date</label>
-          <input type="date" id="eccr-start-date" />
-        </div>
-      </div>
-    `;
-    return div;
-  }
-
-  function getEmailLink(userData) {
-    return EmailEngine.generateSupervisorMailtoLink({
-      module:     'eccr',
-      userData,
-      itemLabel:  'eCCR',
-      adminEmail: 'donovan.walker@westerncape.gov.za',
-    });
-  }
-
-  ChecklistCore.register({
-    id:          MODULE_ID,
-    title:       'eCCR Access',
-    shortTitle:  'eCCR',
-    description: 'Electronic Clinical Care Records — access to patient clinical records at Victoria Hospital',
-    icon:        '📋',
+  App.register({
+    id: MODULE_ID,
+    title: 'eCCR',
+    summary: 'Electronic clinical care records',
+    icon: 'clipboard',
+    pack: 'PDF form and email',
+    needs: ['title', 'name', 'surname', 'persal', 'jobTitle', 'mobile', 'email', 'supervisor', 'supervisorEmail'],
+    extraFields: [
+      {
+        id: 'eccr-req-type', label: 'What do you need?', value: 'Register',
+        options: [['Register', 'Register (new access)'], ['Revise', 'Revise (change access)'], ['Disable', 'Disable (remove access)']],
+      },
+      {
+        id: 'eccr-role', label: 'eCCR role', placeholder: 'Choose a role',
+        options: ['Junior Clinician', 'Senior Clinician', 'Case Manager', 'Ward Clerk', 'Allied Health Worker', ['Clinical Nurse Pract.', 'Clinical Nurse Practitioner'], 'External User', 'Internal Auditor', 'Administrator'],
+      },
+      { id: 'eccr-start-date', label: 'Start date', type: 'date', optional: true, hint: 'Leave blank to use today.' },
+    ],
     generatePDF,
-    renderExtraFields,
-    getEmailLink,
+    pdfLabel: 'eCCR form',
+    pdfName: (u) => `eCCR_Access_Request_${u.surname}_${u.name}.pdf`,
+    getEmail: (userData) => EmailEngine.supervisorDraft({
+      userData, itemLabel: 'eCCR', adminEmail: 'donovan.walker@westerncape.gov.za',
+    }),
   });
 })();

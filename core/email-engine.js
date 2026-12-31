@@ -1,32 +1,27 @@
-// core/email-engine.js — mailto: link generator
+// core/email-engine.js: builds email drafts.
+// A draft is { to: [], cc: [], subject, body }. Nothing is sent from here: the page opens the
+// draft in the person's own mail app, and shows the same text to copy if no mail app opens.
 
 window.EmailEngine = {
-
-  adminEmails: {
-    it:       'it-helpdesk@westerncape.gov.za',
-    nhls:     'nhls-admin@nhls.ac.za',
-    emsIft:   'EMS.Evolution@westerncape.gov.za',
-    eccr:     'donovan.walker@westerncape.gov.za',
-    parking:  'Janine.Theunissen@westerncape.gov.za',
+  toMailto({ to, cc, subject, body }) {
+    const enc = encodeURIComponent;
+    const query = [
+      cc.length ? `cc=${enc(cc.join(','))}` : '',
+      `subject=${enc(subject)}`,
+      `body=${enc(body)}`,
+    ].filter(Boolean).join('&');
+    return `mailto:${to.map(encodeURI).join(',')}?${query}`;
   },
 
-  // Supervisor-directed email for NHLS, EMS, eCCR
-  generateSupervisorMailtoLink(config) {
-    const { module, userData, itemLabel, adminEmail } = config;
-
-    const fullName     = [userData.title, userData.name, userData.secondName, userData.surname].filter(Boolean).join(' ');
-    const firstName    = userData.name || '';
-    const lastName     = userData.surname || '';
-    const supervisorName = userData.supervisor || 'Supervisor';
-    const toEmail      = userData.supervisorEmail || '';
-    const ccEmail      = userData.email || '';
-
-    const subject = encodeURIComponent(
-      `New Request - ${itemLabel} Application - ${fullName}`
-    );
-
-    const body = encodeURIComponent(
-`Dear ${supervisorName}
+  // NHLS, EMS IFT and eCCR: the line supervisor signs, then sends the form to the administrator
+  supervisorDraft({ userData, itemLabel, adminEmail }) {
+    const fullName = [userData.title, userData.name, userData.surname].filter(Boolean).join(' ');
+    return {
+      to: [userData.supervisorEmail],
+      cc: [userData.email].filter(Boolean),
+      subject: `New Request - ${itemLabel} Application - ${fullName}`,
+      body:
+`Dear ${userData.supervisor || 'Supervisor'}
 
 I have applied for ${itemLabel} access. As my line supervisor, I need your final approval before submitting this application.
 
@@ -37,65 +32,7 @@ Please email ${adminEmail} with the signed application once completed. I would a
 Thank you for your assistance. The document for signature is attached to this email.
 
 Kind regards,
-${firstName} ${lastName}`
-    );
-
-    return `mailto:${toEmail}?cc=${encodeURIComponent(ccEmail)}&subject=${subject}&body=${body}`;
+${userData.name} ${userData.surname}`,
+    };
   },
-
-  generateMailtoLink(config) {
-    const { module, userData, formTitle, subjectTitle, bodyFormName, subjectPrefix } = config;
-    const adminEmail      = this.adminEmails[module] || 'admin@westerncape.gov.za';
-    const userEmail       = userData.email || '';
-    const supervisorEmail = userData.supervisorEmail || '';
-
-    const cc = [userEmail, supervisorEmail].filter(Boolean).join(',');
-
-    const prefix = subjectPrefix || 'New User Request -';
-    const subject = encodeURIComponent(
-      `${prefix} ${subjectTitle || formTitle} - ${userData.name} ${userData.surname}`
-    );
-
-    const fullName = [userData.name, userData.secondName, userData.surname]
-      .filter(Boolean).join(' ');
-
-    const formDesc = bodyFormName || formTitle;
-
-    const supervisorLine = userData.supervisorEmail
-      ? `- Line Supervisor: ${userData.supervisor || 'N/A'} (${userData.supervisorEmail})`
-      : `- Line Supervisor: ${userData.supervisor || 'N/A'}`;
-
-    const body = encodeURIComponent(
-`Dear Administrator
-
-Please find attached the completed ${formDesc} form for:
-
-- Name: ${fullName}
-- PERSAL Number: ${userData.persal || 'N/A'}
-- Designation: ${userData.jobTitle || 'N/A'}
-- MP Number: ${userData.mpNumber || 'N/A'}
-- Mobile: ${userData.mobile || 'N/A'}
-- Email: ${userData.email || 'N/A'}
-${supervisorLine}
-
-I would appreciate your assistance with creating this account.
-The completed PDF form is attached to this email.
-
-Kind regards,
-${fullName}`
-    );
-
-    return `mailto:${adminEmail}?cc=${cc}&subject=${subject}&body=${body}`;
-  },
-
-  openMailtoLinks(links) {
-    links.forEach(link => {
-      const a = document.createElement('a');
-      a.href = link;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
-  },
-
 };

@@ -1,6 +1,6 @@
 # Victoria Hospital EC — Account Setup & Access Management
 
-A static web app to help Emergency Centre staff apply for system accounts and access. Runs entirely in-browser — no backend, no data storage.
+A static web app that helps Emergency Centre staff request system accounts, access and a parking disc. It runs entirely in the browser: no backend, no data storage.
 
 **Live app:** [vic-ec.github.io/VHWApps](https://vic-ec.github.io/VHWApps/)
 
@@ -8,29 +8,27 @@ A static web app to help Emergency Centre staff apply for system accounts and ac
 
 ## What it does
 
-Staff work through three steps:
+1. **Choose:** staff pick only the items they need. Nothing else is asked.
+2. **Fill in once:** the form shows only the questions those items use.
+3. **Create:** the app makes the PDFs and email drafts, and lists the steps for each.
 
-1. **Account Checklist** — indicate which systems they already have access to
-2. **Capture Details** — fill in personal and employment details once
-3. **Generate & Submit** — download pre-filled PDF application forms and open pre-drafted emails ready to send
-
-Only the systems the user doesn't have access to are actioned — no unnecessary steps.
+A web page cannot attach a file to an email, so the steps tell people to attach the PDF themselves.
 
 ---
 
-## Supported systems
+## Supported items
 
-| System | Action |
+| Item | What people get |
 |---|---|
-| WCG IT Network Access | Redirect to WCG IT Service Portal |
-| X-Ray / PACS | Redirect to online form |
-| HECTIS | Redirect to WCG portal |
-| Single Patient Viewer | Redirect to JotForm |
-| NHLS Web Results | Pre-filled PDF + supervisor email |
-| EMS Inter-Facility Transfer | Pre-filled PDF + supervisor email |
-| eCCR Access | Pre-filled PDF + supervisor email |
-| Hospital Parking | Pre-drafted email to parking administrator |
-| Blood Gas Machine | Pre-drafted email to blood gas coordinators |
+| NHLS Web Results | Pre-filled PDF + email to the supervisor |
+| EMS Inter-Facility Transfer | Pre-filled PDF + email to the supervisor |
+| eCCR | Pre-filled PDF + email to the supervisor |
+| Hospital parking | Printable parking disc with their details + email to the parking administrator |
+| Blood gas machine | Email to the blood gas coordinators, and a PDF copy to keep |
+| WCG IT Network Access | Link to the WCG IT Service Portal |
+| X-Ray / PACS | Link to the online form |
+| HECTIS | Link to the registration portal |
+| Single Patient Viewer | Link to the online form |
 
 ---
 

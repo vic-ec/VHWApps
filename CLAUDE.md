@@ -1,48 +1,40 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-A single-page, **client-side-only** web app that helps Victoria Hospital Emergency Centre staff apply for system accounts. It runs entirely in the browser — no backend, no build step, no data storage. Everything the user enters lives in the DOM and is discarded on refresh. Deployed as-is to GitHub Pages at `vic-ec.github.io/VHWApps`.
+A client-side-only web app that helps Victoria Hospital Emergency Centre staff request system accounts, a parking disc and a blood gas logon. No backend, no build step, no storage: answers live in the page and are gone on refresh. GitHub Pages serves the repo root of `main` at `vic-ec.github.io/VHWApps`, so **anything pushed to `main` is live at once**.
 
-## Running / developing
+Run it by opening `index.html` or serving the folder. Outside requests are jsPDF (cdnjs) and the Barlow fonts (Google Fonts).
 
-There is no build, no package manager, no test suite, and no linter. To develop:
+## Flow
 
-- Open `index.html` directly in a browser, or serve the folder statically (e.g. `python3 -m http.server`).
-- Deployment = pushing to `main` (GitHub Pages serves the repo root).
-- The only external runtime dependency is **jsPDF**, loaded from a CDN `<script>` in `index.html`. `modules/docx.iife.js` is a large vendored library present in the tree but not wired into the current flow.
+Board (pick items) -> form (only the questions those items use) -> pack (files and emails). `body[data-view]` is `form` or `pack`.
 
-## Architecture
+- `core/app.js` (`App`): module registry and page flow. Every question is drawn once, then shown or hidden, so answers survive a change of picks.
+- `core/fields.js` (`Fields`): the shared questions, the supervisor-to-email list, and drawing and checking of every question.
+- `core/email-engine.js` (`EmailEngine`): turns a draft `{ to, cc, subject, body }` into a `mailto:` link. The same draft is shown as text to copy.
+- `core/pdf-engine.js` (`PDFEngine`): jsPDF set-up and base64 logos. Large: search it, don't read it whole.
+- `core/parking-disc.js` (`ParkingDisc`): lays out plate, vehicle and mobile in the disc's white block. One `layout()` feeds both the live preview (SVG) and the PDF, which it writes itself without jsPDF.
+- `core/disc-artwork.js`: generated from the hospital's own parking disc PDF. Don't edit by hand.
+- `core/download.js` (`Download`): saves a file.
+- `styles.css`: the direction-sign look. Yellow (`--lit`) marks picked rows, the main action and the attach step, nothing else.
 
-The app is a three-step flow (Checklist → Capture Details → Generate & Submit) driven by a **module registry** pattern.
+## Modules
 
-**Load order matters** and is fixed in `index.html`: engines first, then `checklist-core.js`, then each `modules/*.js`. Every module file is an IIFE that self-registers by calling `ChecklistCore.register({...})` at parse time, so a module only exists if its `<script>` tag is present. `DOMContentLoaded` then calls `ChecklistCore.render('checklist-container')`.
+Each file in `modules/` calls `App.register({...})`; the `<script>` order in `index.html` is the order on the sign.
 
-### Core singletons (all attached to `window`)
+- Website items: `id, title, summary, icon, link: { url, label, warning? }`.
+- Form items: `id, title, summary, icon, needs` (keys from `Fields.SHARED`), `extraFields`, `pdfLabel`, `pdfName(userData)`, `getEmail(userData)`, and either `generatePDF(userData)` (returns a jsPDF doc) or `getFile(userData)` (returns a Blob). Optional: `requiresToo(value)`, `preview`, `pdfHint`, `pdfIsCopy`, `video`.
+- Questions are required unless they have `optional: true`.
+- `icon` names an `<symbol id="i-...">` in `index.html`.
 
-- **`ChecklistCore`** (`core/checklist-core.js`) — the controller. Holds the module list, renders the checklist, builds the **shared personal-details form**, runs validation, and orchestrates the reveal of Steps 2 and 3. `collectUserData()` returns the canonical user-data object passed to every module. Note the supervisor→email autocomplete map is hardcoded here in `onSupervisorChange()`.
-- **`PDFEngine`** (`core/pdf-engine.js`) — thin jsPDF wrapper (`newDoc()`, `save()`). Also defines the base64-embedded logo constants (`window.LOGO_WCG`, `window.LOGO_NHLS`) that PDF modules draw. This file is very large (~100k tokens) because of the inline image data — read it with `offset`/`limit` or `grep`, not whole.
-- **`EmailEngine`** (`core/email-engine.js`) — builds `mailto:` links. Two generators: `generateMailtoLink` (form-to-admin) and `generateSupervisorMailtoLink` (approval request routed to the supervisor). Admin email addresses are hardcoded in the `adminEmails` map.
+**Gotcha:** `userData` holds only the shared questions. A module reads its own `extraFields` with `document.getElementById(id)`.
 
-### Module contract
+## Conventions
 
-Each module in `modules/` registers a config object. Two kinds:
-
-- **Redirect-only** — set `isRedirect: true` plus `redirectUrl`, `redirectLabel`, `redirectNote`. No PDF/email; the checklist just shows an external-portal link (e.g. IT, PACS in `it-pacs-accounts.js`).
-- **Action modules** — provide `generatePDF(userData)` and/or `getEmailLink(userData)`. Optional hooks: `renderExtraFields()` returns a DOM node of module-specific inputs injected under the shared form; `renderPostEmailActions()` returns an extra element shown in Step 3 (e.g. the Blood Gas how-to video link).
-
-Common fields on every registration: `id`, `title`, `shortTitle`, `description`, and either `icon` (emoji) or `iconImg` (base64 PNG).
-
-### Data flow gotcha
-
-The shared form and module extra-fields are separate. `collectUserData()` reads only the shared fields by their `f-*` element ids. Module-specific values (e.g. `parking-plate`, `nhls-id`, `bg-username`) are **not** in `userData` — each module's `generatePDF`/`getEmailLink` reads its own inputs directly via `document.getElementById(...)`. When adding a field, wire it in the correct place.
-
-Because the flow is `mailto:` + client-side PDF download, there is **no attachment automation** — the generated PDF is downloaded and the email body instructs the user to attach it manually.
-
-## Adding a new module
-
-1. Create `modules/<name>.js` as an IIFE that calls `ChecklistCore.register({...})`.
-2. Add a `<script src="modules/<name>.js"></script>` to `index.html` **after** the core scripts.
-3. For PDFs, use `PDFEngine.newDoc()` and draw with jsPDF (all existing PDF modules build the form by hand with mm coordinates against a 210mm-wide A4 page).
+- PDF layouts use named dimensions and small helpers, not patched y-offsets.
+- Check a question when the person leaves it; on submit, move to the first problem.
+- Set anything people typed with `textContent`, never `innerHTML`.
+- `modules/docx.iife.js` and `assets/eccr_template.docx` are not used by the page.

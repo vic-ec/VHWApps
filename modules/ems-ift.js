@@ -314,43 +314,27 @@
     doc.setTextColor(160, 160, 160);
     doc.text('1', W / 2, 290, { align: 'center' });
 
-    PDFEngine.save(doc, `EMS_IFT_Access_${userData.surname}_${userData.name}.pdf`);
+    return doc;
   }
 
-  function renderExtraFields() {
-    const div = document.createElement('div');
-    div.innerHTML = `
-      <div class="form-row">
-        <div class="form-group">
-          <label>Service Required</label>
-          <select id="ems-service-type">
-            <option value="Access required">Access required (new account)</option>
-            <option value="Deactivate access">Deactivate access</option>
-            <option value="Update / Reset profile">Update / Reset profile</option>
-          </select>
-        </div>
-      </div>
-    `;
-    return div;
-  }
-
-  function getEmailLink(userData) {
-    return EmailEngine.generateSupervisorMailtoLink({
-      module:     'emsIft',
-      userData,
-      itemLabel:  'EMS IFT',
-      adminEmail: 'EMS.Evolution@westerncape.gov.za',
-    });
-  }
-
-  ChecklistCore.register({
-    id:          MODULE_ID,
-    title:       'EMS Inter-Facility Transfer',
-    shortTitle:  'EMS IFT',
-    description: 'WC EMS Business Solution — IFT Booking, HealthNET, and related EMS system access',
-    icon:        '🚑',
+  App.register({
+    id: MODULE_ID,
+    title: 'EMS Inter-Facility Transfer',
+    summary: 'Booking ambulance transfers (IFT)',
+    icon: 'ambulance',
+    pack: 'PDF form and email',
+    needs: ['title', 'name', 'surname', 'persal', 'mobile', 'email', 'supervisor', 'supervisorEmail'],
+    extraFields: [
+      {
+        id: 'ems-service-type', label: 'What do you need?', value: 'Access required',
+        options: [['Access required', 'Access (new account)'], ['Update / Reset profile', 'Update or reset my profile'], ['Deactivate access', 'Deactivate access']],
+      },
+    ],
     generatePDF,
-    renderExtraFields,
-    getEmailLink
+    pdfLabel: 'EMS IFT form',
+    pdfName: (u) => `EMS_IFT_Access_${u.surname}_${u.name}.pdf`,
+    getEmail: (userData) => EmailEngine.supervisorDraft({
+      userData, itemLabel: 'EMS IFT', adminEmail: 'EMS.Evolution@westerncape.gov.za',
+    }),
   });
 })();
