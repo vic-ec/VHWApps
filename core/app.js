@@ -289,7 +289,9 @@ window.App = (() => {
     const forms = only ? [only] : pickedForms();
     const data = collect(forms);
     $('pack-title').textContent = only ? `Your form is ready, ${data.name}` : `Your pack is ready, ${data.name}`;
-    $('pack-lead').textContent = `Nothing has been sent yet. Work through the steps ${only ? 'below' : 'for each item below'}.`;
+    $('pack-lead').textContent = forms.some(m => m.getEmail)
+      ? `Nothing has been sent yet. Work through the steps ${only ? 'below' : 'for each item below'}.`
+      : 'Download it below. There is nothing to send.';
     $('back').textContent = only && pickedForms().length > 1 ? 'Back to my other forms' : 'Change my details';
     $('pack-list').replaceChildren(
       ...forms.map(m => packItem(m, data)),
@@ -313,8 +315,6 @@ window.App = (() => {
 
   function packItem(m, data) {
     const fileName = Download.safeName(m.pdfName(data));
-    const mail = m.getEmail(data);
-    const toName = mail.toName || data.supervisor;
 
     const saved = el('p', { className: 'status', role: 'status' });
     const save = el('button', { type: 'button', className: `button${m.pdfIsCopy ? ' quiet' : ''}`, textContent: `Download ${m.pdfIsCopy ? 'a ' : 'the '}${m.pdfLabel}` });
@@ -335,6 +335,14 @@ window.App = (() => {
       }
     });
 
+    // Nothing to send: just the file
+    if (!m.getEmail) {
+      return el('article', { className: 'pack-item', id: `pack-${m.id}` }, packHead(m), save, saved,
+        ...(m.pdfHint ? [el('p', { className: 'aside', textContent: m.pdfHint })] : []));
+    }
+
+    const mail = m.getEmail(data);
+    const toName = mail.toName || data.supervisor;
     const copy = mailCopy(mail);
     const open = el('a', { className: 'button', href: EmailEngine.toMailto(mail), textContent: `Open the email to ${toName}` });
     open.addEventListener('click', () => { copy.open = true; made.set(m.id, answers(m)); });
@@ -417,7 +425,7 @@ window.App = (() => {
       openMenu(false);
       $('pack-toggle').focus();
     });
-    $('back').addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); });
+    ['back', 'back-below'].forEach(id => $(id).addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); }));
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => $('clear-dialog').showModal()));
     $('clear-dialog').addEventListener('close', () => {
       if ($('clear-dialog').returnValue === 'clear') clearAll();

@@ -159,6 +159,7 @@ aside h2 { margin-bottom: 12px; }
 #pack-list { max-width: var(--wide); margin: 0 auto; padding: 16px var(--gutter) 0; }
 .pack-item { padding: 32px 0; border-bottom: 1px solid var(--line); }
 .pack-item > p, .pack-item > .button { margin-bottom: 12px; }
+.pack-item > .status { margin-top: 0; }
 .pack-item header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .pack-item h2 { font-size: 1.75rem; line-height: 1.15; }
 .pack-item ol { list-style: none; counter-reset: step; display: grid; gap: 18px; max-width: 44em; }
@@ -187,6 +188,7 @@ aside h2 { margin-bottom: 12px; }
 .copy:hover { background: #e8f1f8; }
 .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 14px; }
 .extras .status { flex-basis: 100%; order: 1; margin: 0; }
+.pack-back { max-width: var(--wide); margin: 0 auto; padding: 28px var(--gutter) 0; }
 .pack-foot { max-width: var(--wide); margin: 0 auto; padding: 24px var(--gutter); color: var(--soft); }
 
 /* ── Jump bar, dialog, footer ── */
