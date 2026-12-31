@@ -11,7 +11,7 @@
 
   App.register({
     id: 'parking',
-    title: 'Hospital parking',
+    title: 'Hospital parking disc',
     summary: 'A parking disc for your car',
     icon: 'parking',
     pack: 'Parking disc and email',
