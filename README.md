@@ -24,7 +24,7 @@ A web page cannot attach a file to an email, so the steps tell people to attach 
 | EMS Inter-Facility Transfer | Pre-filled PDF + email to the supervisor |
 | eCCR | Pre-filled PDF + email to the supervisor |
 | Hospital parking disc | Printable parking disc with their details, to print and cut out themselves |
-| Blood gas machine | Email to the blood gas coordinators, and a PDF copy to keep |
+| Blood gas machine | Email to the EC consultants, and a PDF copy to keep |
 | WCG IT Network Access | Link to the WCG IT Service Portal |
 | X-Ray / PACS | Link to the online form |
 | HECTIS | Link to the registration portal |

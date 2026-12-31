@@ -74,7 +74,7 @@
       const fullName = `${userData.name} ${userData.surname}`;
       return {
         to: ['philip.cloete@westerncape.gov.za', 'sebastian.dehaan@westerncape.gov.za', 'paul.xafis@westerncape.gov.za'],
-        toName: 'the blood gas coordinators',
+        toName: 'the EC consultants',
         cc: [userData.email].filter(Boolean),
         subject: `New Request - Blood Gas Machine Profile - ${[userData.title, fullName].filter(Boolean).join(' ')}`,
         body:
