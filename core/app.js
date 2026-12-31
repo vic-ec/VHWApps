@@ -205,6 +205,7 @@ window.App = (() => {
     const now = JSON.stringify(items.map(({ m, ...rest }) => [m.id, rest]));
     if (now === summaryShown) return;
     summaryShown = now;
+    const scrolled = $('summary-list').scrollTop;
     $('summary-list').replaceChildren(...items.map(({ m, state, ready, waiting, changed, action }) => {
       const body = el('div', {}, el('strong', { textContent: m.title }));
       if (state) body.append(el('span', { textContent: state }));
@@ -217,6 +218,7 @@ window.App = (() => {
       }
       return el('li', { className: ready ? 'ready' : waiting ? 'waiting' : '' }, icon(m.icon), body);
     }));
+    $('summary-list').scrollTop = scrolled;
   }
 
   let workInView = false;
