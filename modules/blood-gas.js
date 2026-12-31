@@ -54,6 +54,7 @@
     icon: 'drop',
     pack: 'Email',
     needs: ['name', 'surname'],
+    uses: ['title', 'email'],
     extraFields: [
       {
         id: 'bg-password', label: 'Password for the blood gas machine', autocomplete: 'off', wide: true,

@@ -46,6 +46,10 @@ window.App = (() => {
 
   function collect(mods) {
     const keys = sharedKeys(mods);
+    // Answers a form doesn't ask for, but adds when another chosen form does
+    const onPage = sharedKeys(pickedForms());
+    const extra = new Set(mods.flatMap(m => m.uses || []).filter(k => onPage.has(k)));
+    SHARED.filter(f => extra.has(f.key) && !problem(f, false)).forEach(f => keys.add(f.key));
     const data = Object.fromEntries(SHARED.map(f => [f.key, keys.has(f.key) ? value(f.id) : '']));
     if (data.supervisor === 'Other') data.supervisor = `${data.supervisorFirst} ${data.supervisorSurname}`.trim();
     return data;
