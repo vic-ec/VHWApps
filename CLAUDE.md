@@ -19,7 +19,7 @@ Board (pick items) -> form (only the questions those items use) -> pack (files a
 - `core/parking-disc.js` (`ParkingDisc`): lays out plate, vehicle and mobile in the disc's white block. One `layout()` feeds both the live preview (SVG) and the PDF, which it writes itself without jsPDF.
 - `core/disc-artwork.js`: generated from the hospital's own parking disc PDF. Don't edit by hand.
 - `core/download.js` (`Download`): saves a file.
-- `styles.css`: the direction-sign look. Yellow (`--lit`) marks picked rows, the main action and the attach step, nothing else.
+- `styles.css`: the direction-sign look. Yellow (`--lit`) marks picked rows, the main action and the attach step, nothing else. Picked website rows are mint instead (`#board-links`).
 
 ## Modules
 
