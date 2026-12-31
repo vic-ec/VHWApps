@@ -72,7 +72,6 @@
           <div id="submit-area" hidden>
             <p id="submit-error" class="error" role="alert"></p>
             <button type="submit" class="button big">Create my forms and emails</button>
-            <button type="button" id="privacy-open" class="text-button privacy" aria-haspopup="dialog"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>Your data is safe</button>
           </div>
         </form>
         <button type="button" class="text-button" data-clear>Clear everything</button>
@@ -130,16 +129,19 @@
   <dialog id="license-dialog" aria-labelledby="license-title">
     <form method="dialog">
       <button class="close" aria-label="Close">×</button>
-      <h2 id="license-title">What the licence means</h2>
-      <p>Free to use and share with attribution. Commercial use, resale, or profit from this material is not permitted.</p>
-      <p><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Read the full CC BY-NC 4.0 licence</a></p>
+      <h2 id="license-title">License</h2>
+      <p>Licensed under CC BY-NC 4.0: free to use and share with attribution. Commercial use, resale, or profit from this material is not permitted.</p>
+      <p><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Read the full license</a></p>
     </form>
   </dialog>
 
   <footer class="page-foot">
     <div>
-      <p>© vic-ec, version 31.12.2026. For use by VHW employees only.</p>
-      <p>Licensed under CC BY-NC 4.0 <button type="button" id="license-open" class="help" aria-haspopup="dialog" aria-label="What the licence means"><span aria-hidden="true">?</span></button> This tool is not officially endorsed by the NDoH or WCG.</p>
+      <div class="foot-buttons">
+        <button type="button" id="privacy-open" class="button quiet small" aria-haspopup="dialog"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>Your data is safe</button>
+        <button type="button" id="license-open" class="button quiet small" aria-haspopup="dialog">License</button>
+      </div>
+      <p>© vic-ec, version 31.12.2026. For use by VHW employees only. This tool is not officially endorsed by the NDoH or WCG.</p>
     </div>
   </footer>
 
