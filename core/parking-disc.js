@@ -1,12 +1,15 @@
 // core/parking-disc.js: puts the driver's details on the hospital parking disc.
 // One layout() feeds both the on-screen preview (svg) and the printable A4 page (pdf),
-// so what people see while typing is what prints. Units are PDF points, origin bottom left.
+// so the details people see while typing are what prints. Units are PDF points, origin bottom left.
 
 window.ParkingDisc = (() => {
   const ART = window.DISC_ARTWORK;
 
   const PAGE = { w: 595.276, h: 841.89 };                               // A4
   const CARD = { x: 181.417, y: 256.535, w: 232.441, h: 328.819 };      // cut-out border
+  // On screen the card is cut shorter, so the space below the badge equals the space above it
+  const VIEW = { ...CARD, y: 308.976, h: 276.378 };
+  const BORDER = (c) => `M${c.x} ${c.y}h${c.w}v${c.h}h-${c.w}Z`;
   const BOX  = { x: 240.945, y: 407.055, w: 113.386, h: 45.071 };       // white block for the details
   const PAD_X = 4;
   const PAD_Y = 3.2;
@@ -94,9 +97,9 @@ window.ParkingDisc = (() => {
     const own = letters(details).map(({ k, x, y, d }) =>
       `<path transform="matrix(${k} 0 0 ${k} ${x} ${y})" d="${d}"/>`).join('');
     const m = 3;
-    return `<svg viewBox="${CARD.x - m} ${PAGE.h - CARD.y - CARD.h - m} ${CARD.w + m * 2} ${CARD.h + m * 2}"
+    return `<svg viewBox="${VIEW.x - m} ${PAGE.h - VIEW.y - VIEW.h - m} ${VIEW.w + m * 2} ${VIEW.h + m * 2}"
       xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <g transform="matrix(1 0 0 -1 0 ${PAGE.h})">${ART.svg}<g fill="#000">${own}</g></g></svg>`;
+      <g transform="matrix(1 0 0 -1 0 ${PAGE.h})">${ART.svg.replace(BORDER(CARD), BORDER(VIEW))}<g fill="#000">${own}</g></g></svg>`;
   }
 
   const toPdfPath = (d) => d.replace(/([MLCZ])([^MLCZ]*)/g, (_, op, args) =>
