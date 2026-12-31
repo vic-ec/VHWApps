@@ -19,7 +19,7 @@ App.register({
 App.register({
   id: 'hectis',
   title: 'HECTIS',
-  summary: 'Hospital Emergency Care Tracking Information System. Register via the portal.',
+  summary: 'Hospital Emergency Care Tracking Information System',
   icon: 'board',
   link: { url: 'https://hectis-user-reg.westerncape.gov.za/ords/r/user_reg/a123/31', label: 'Open the HECTIS registration portal' },
 });
