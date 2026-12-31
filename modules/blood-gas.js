@@ -50,7 +50,7 @@
   App.register({
     id: 'bloodgas',
     title: 'Blood gas machine',
-    summary: 'Your logon for the EC analyser',
+    summary: 'Your personal login for the EC gas machine',
     icon: 'drop',
     pack: 'Email',
     needs: ['name', 'surname'],
