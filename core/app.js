@@ -411,6 +411,11 @@ window.App = (() => {
     window.scrollTo(0, 0);
   }
 
+  const inBox = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  };
+
   function start() {
     buildBoard();
     buildForm();
@@ -428,6 +433,9 @@ window.App = (() => {
     });
     ['back', 'back-below'].forEach(id => $(id).addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); }));
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => $('clear-dialog').showModal()));
+    $('license-open').addEventListener('click', () => $('license-dialog').showModal());
+    // A press outside the box closes it too
+    $('license-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget && !inBox(e)) e.currentTarget.close(); });
     $('clear-dialog').addEventListener('close', () => {
       if ($('clear-dialog').returnValue === 'clear') clearAll();
       $('clear-dialog').returnValue = '';

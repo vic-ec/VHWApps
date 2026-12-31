@@ -117,11 +117,21 @@
     </form>
   </dialog>
 
+  <dialog id="license-dialog" aria-labelledby="license-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="license-title">What the licence means</h2>
+      <p>Free to use and share with attribution. Commercial use, resale, or profit from this material is not permitted.</p>
+      <p><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Read the full CC BY-NC 4.0 licence</a></p>
+    </form>
+  </dialog>
+
   <footer class="page-foot">
-    <p>© vic-ec, version 31.12.2026. For use by VHW employees only. Licensed under
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>:
-      free to use and share with attribution; commercial use, resale, or profit from this material is not permitted.
-      This tool is not officially endorsed by the NDoH or WCG.</p>
+    <div>
+      <p>© vic-ec, version 31.12.2026. For use by VHW employees only.</p>
+      <p>Licensed under CC BY-NC 4.0 <button type="button" id="license-open" class="help" aria-haspopup="dialog" aria-label="What the licence means"><span aria-hidden="true">?</span></button></p>
+      <p>This tool is not officially endorsed by the NDoH or WCG.</p>
+    </div>
   </footer>
 
   <!-- Order matters: shared code, then app.js, then one <script> per item in the order it appears on the sign -->

@@ -207,8 +207,15 @@ dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
 .dialog-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 .dialog-buttons .button { padding-inline: 8px; }
 .page-foot { border-top: 1px solid var(--line); margin-top: 24px; }
-.page-foot p { max-width: var(--wide); margin: 0 auto; padding: 20px var(--gutter) 96px; color: var(--soft); font-size: .8125rem; }
+.page-foot > div { max-width: var(--wide); margin: 0 auto; padding: 20px var(--gutter) 96px; color: var(--soft); font-size: .8125rem; }
 .page-foot a { color: inherit; }
+.page-foot p + p { margin-top: 4px; }
+.help { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -8px; padding: 0; background: none; border: 0; cursor: pointer; vertical-align: middle; }
+.help span { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--sign); border-radius: 50%; color: var(--sign); font: 600 .8125rem/1 Barlow, Arial, sans-serif; }
+.help:hover span { background: var(--sign); color: #fff; }
+#license-dialog h2 { padding-right: 36px; }
+.close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--soft); font: 400 1.75rem/1 Arial, sans-serif; cursor: pointer; }
+.close:hover { background: #eaf2f8; color: var(--ink); }
 
 @media (min-width: 560px) {
   .grid { grid-template-columns: 1fr 1fr; }
