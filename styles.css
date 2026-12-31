@@ -190,7 +190,7 @@ aside h2 { margin-bottom: 12px; }
 .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 14px; }
 .extras .status { flex-basis: 100%; order: 1; margin: 0; }
 .pack-back { max-width: var(--wide); margin: 0 auto; padding: 28px var(--gutter) 0; }
-.pack-foot { max-width: var(--wide); margin: 0 auto; padding: 24px var(--gutter); color: var(--soft); }
+.pack-foot { max-width: var(--wide); margin: 0 auto; padding: 24px var(--gutter); color: #9a5200; font-weight: 600; }   /* the same amber as "answers to go" */
 
 /* ── Jump bar, dialog, footer ── */
 #jump {
