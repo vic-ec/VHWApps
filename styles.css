@@ -139,6 +139,8 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 .privacy { margin-top: 14px; color: var(--soft); }
 
 /* ── Summary ── */
+aside { background: #eaf2f8; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+aside h2 { margin-bottom: 12px; }
 #summary-list li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.3; }
 #summary-list .icon { flex: none; width: 28px; height: 28px; color: var(--sign); }
 #summary-list strong { display: block; font-weight: 600; }
@@ -211,10 +213,10 @@ dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
   legend { min-height: 3.75em; }
 }
 @media (min-width: 980px) {
-  #work { grid-template-columns: 1fr 290px; gap: 72px; }
+  #work { grid-template-columns: 1fr 330px; gap: 48px; }
   /* Never taller than the window: the list scrolls by itself, its heading stays put */
   aside { position: sticky; top: 28px; align-self: start; display: flex; flex-direction: column; max-height: calc(100vh - 56px); }
-  #summary-list { min-height: 0; overflow-y: auto; padding: 0 12px 4px 4px; scrollbar-width: thin; }
+  #summary-list { min-height: 0; overflow-y: auto; padding: 0 10px 4px 0; scrollbar-width: thin; }
 }
 @media (max-width: 420px) {
   .button.big, #submit-area .button { width: 100%; }
