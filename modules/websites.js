@@ -8,7 +8,7 @@ App.register({
   link: {
     url: 'https://itsm-itsr.westerncape.gov.za',
     label: 'Open the WCG IT Service Portal',
-    warning: 'First time users can register with personal email addresses.',
+    warning: 'First time users can register with personal email addresses. Please note you require an active WCG email to apply for SPV access.',
   },
 });
 
