@@ -10,10 +10,8 @@
     const LABEL_W = 60, ROW_H = 10, HEAD_H = 8;
     const today = new Date().toLocaleDateString('en-GB');
     const fullName = `${userData.name} ${userData.surname}`;
-    let y = 13;
+    let y = 24;
 
-    doc.addImage(window.LOGO_WCG, 'PNG', M, y, 50, 15);
-    y += 27;
     doc.setFontSize(15).setFont('helvetica', 'bold').text('EC blood gas machine: profile request', M, y);
     y += 8;
     doc.setFontSize(10).setFont('helvetica', 'normal').text(INTRO, M, y);
