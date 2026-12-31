@@ -57,7 +57,7 @@
     extraFields: [
       {
         id: 'bg-password', label: 'Password for the blood gas machine', autocomplete: 'off', wide: true,
-        hint: 'Make up a new one. It goes to three consultants in an ordinary email, so never use a password you have anywhere else.',
+        hint: 'Important: it goes to three consultants in an ordinary email, so never use a password you have anywhere else.',
       },
     ],
     generatePDF,
