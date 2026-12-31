@@ -38,7 +38,7 @@ App.register({
 App.register({
   id: 'spv',
   title: 'Single Patient Viewer',
-  summary: 'Access integrated patient records across facilities (requires WCG email)',
+  summary: 'Access integrated patient records across facilities',
   icon: 'records',
   link: {
     url: 'https://departmentofhealthandwellness.jotform.com/form/232204405258044',

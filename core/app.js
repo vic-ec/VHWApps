@@ -53,6 +53,8 @@ window.App = (() => {
 
   // ── Building the page ──
 
+  const inList = (list) => modules.filter(m => (list === 'links') === !!m.link);
+
   function buildBoard() {
     modules.forEach(m => {
       const box = el('input', { type: 'checkbox', id: `pick-${m.id}` });
@@ -67,10 +69,10 @@ window.App = (() => {
         el('span', { className: 'tick' }));
       $(m.link ? 'board-links' : 'board-forms').append(row);
     });
-    $('pick-all-links').addEventListener('change', (e) => {
-      modules.filter(m => m.link).forEach(m => (e.target.checked ? chosen.add(m.id) : chosen.delete(m.id)));
+    ['forms', 'links'].forEach(list => $(`pick-all-${list}`).addEventListener('change', (e) => {
+      inList(list).forEach(m => (e.target.checked ? chosen.add(m.id) : chosen.delete(m.id)));
       update();
-    });
+    }));
   }
 
   function buildForm() {
@@ -143,10 +145,12 @@ window.App = (() => {
       $(`${m.link ? 'link' : 'extra'}-${m.id}`).hidden = !on;
     });
 
-    // Ticked when every website is chosen, a dash when only some are
-    const allLinks = modules.filter(m => m.link).length;
-    $('pick-all-links').checked = links.length === allLinks;
-    $('pick-all-links').indeterminate = links.length > 0 && links.length < allLinks;
+    // "Select all": ticked when the whole list is chosen, a dash when only some of it is
+    [['forms', forms.length], ['links', links.length]].forEach(([list, n]) => {
+      const all = inList(list).length;
+      $(`pick-all-${list}`).checked = n === all;
+      $(`pick-all-${list}`).indeterminate = n > 0 && n < all;
+    });
 
     const active = new Map(questions(forms).map(q => [q.field.id, q.required]));
     SHARED.forEach(f => {
