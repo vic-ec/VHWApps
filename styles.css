@@ -32,8 +32,6 @@ a { color: var(--sign); text-underline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; box-shadow: none; }
 .sprite { position: absolute; }
 .icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.icon.picture { padding: 2px !important; background: #fff !important; }   /* a real app icon keeps its own colours */
-.icon.picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* ── Masthead ── */
 .masthead {
@@ -59,7 +57,7 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
   min-height: 64px; padding: 8px 10px; margin: 0 -10px;
   border-radius: 10px; cursor: pointer;
 }
-.row + .row { margin-top: 3px; }   /* same gap picked or not, so nothing moves */
+.row + .row { margin-top: 3px; }
 .row + .row::before { content: ""; position: absolute; inset: -2px 10px auto; border-top: 1px solid rgb(255 255 255 / .35); }
 .row input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .row .icon { flex: none; width: 44px; height: 44px; padding: 7px; border-radius: 6px; background: #fff; color: var(--sign); }
@@ -196,7 +194,7 @@ dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
 }
 @media (min-width: 860px) {
   .columns { grid-template-columns: 1fr 1fr; }
-  legend { min-height: 2.5em; }   /* room for two lines, so both lists start level */
+  legend { min-height: 2.5em; }
 }
 @media (min-width: 980px) {
   #work { grid-template-columns: 1fr 290px; gap: 72px; }

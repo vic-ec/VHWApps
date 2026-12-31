@@ -28,7 +28,7 @@ Each file in `modules/` calls `App.register({...})`; the `<script>` order in `in
 - Website items: `id, title, summary, icon, link: { url, label, warning? }`.
 - Form items: `id, title, summary, icon, needs` (keys from `Fields.SHARED`), `extraFields`, `pdfLabel`, `pdfName(userData)`, `getEmail(userData)`, and either `generatePDF(userData)` (returns a jsPDF doc) or `getFile(userData)` (returns a Blob). Optional: `requiresToo(value)`, `preview`, `pdfHint`, `pdfIsCopy`, `video`.
 - Questions are required unless they have `optional: true`.
-- `icon` names an `<symbol id="i-...">` in `index.html`, or is the path of a picture file.
+- `icon` names an `<symbol id="i-...">` in `index.html`.
 
 **Gotcha:** `userData` holds only the shared questions. A module reads its own `extraFields` with `document.getElementById(id)`.
 
