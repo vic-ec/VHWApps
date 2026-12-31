@@ -44,12 +44,17 @@ window.App = (() => {
     ];
   }
 
-  function collect() {
-    const keys = sharedKeys(pickedForms());
+  function collect(mods) {
+    const keys = sharedKeys(mods);
     const data = Object.fromEntries(SHARED.map(f => [f.key, keys.has(f.key) ? value(f.id) : '']));
     if (data.supervisor === 'Other') data.supervisor = `${data.supervisorFirst} ${data.supervisorSurname}`.trim();
     return data;
   }
+
+  // The answers each form had when its file or email was last opened, to notice later changes.
+  // Kept in this page only, like everything else.
+  const made = new Map();
+  const answers = (m) => JSON.stringify(questions([m]).map(q => [q.field.id, value(q.field.id)]));
 
   // ── Building the page ──
 
@@ -169,16 +174,42 @@ window.App = (() => {
     $('submit-area').hidden = forms.length === 0;
     $('work').classList.toggle('links-only', forms.length === 0);
 
-    $('summary-list').replaceChildren(...picked().map(m => {
-      const left = m.link ? 0 : questions([m]).filter(q => problem(q.field, q.required)).length;
-      const state = m.link ? 'Apply on their website' : left ? `${left} answer${left > 1 ? 's' : ''} to go` : 'Ready';
-      return el('li', { className: !m.link && !left ? 'ready' : '' }, icon(m.icon),
-        el('div', {}, el('strong', { textContent: m.title }), el('span', { textContent: state })));
-    }));
+    showSummary();
 
     $('jump-count').textContent = `${count} item${count > 1 ? 's' : ''} chosen`;
     $('jump-button').textContent = forms.length ? 'Fill in my details' : 'See the links';
     $('jump').hidden = count === 0 || document.body.dataset.view === 'pack' || workInView;
+  }
+
+  // "Your pack" beside the form. A form that is ready can be created on its own, before the rest.
+  let summaryShown = '';
+
+  function showSummary() {
+    const items = picked().map(m => {
+      if (m.link) return { m, state: 'Apply on their website' };
+      const left = questions([m]).filter(q => problem(q.field, q.required)).length;
+      const changed = made.has(m.id) && made.get(m.id) !== answers(m);
+      if (left) return { m, state: `${left} answer${left > 1 ? 's' : ''} to go`, changed };
+      if (changed) return { m, state: '', changed, action: 'Create form again' };
+      return made.has(m.id) ? { m, state: 'Form created', ready: true, action: 'Open it again' }
+        : { m, state: 'Ready', ready: true, action: 'Create form' };
+    });
+    // Redraw only on a real change, so a button never vanishes while someone is pressing it
+    const now = JSON.stringify(items.map(({ m, ...rest }) => [m.id, rest]));
+    if (now === summaryShown) return;
+    summaryShown = now;
+    $('summary-list').replaceChildren(...items.map(({ m, state, ready, changed, action }) => {
+      const body = el('div', {}, el('strong', { textContent: m.title }));
+      if (state) body.append(el('span', { textContent: state }));
+      if (changed) body.append(el('p', { className: 'changed', textContent: 'You changed your details after creating this form. The one you have is out of date.' }));
+      if (action) {
+        const button = el('button', { type: 'button', className: 'button small', textContent: action });
+        button.setAttribute('aria-label', `${action}: ${m.title}`);
+        button.addEventListener('click', () => showPack(m));
+        body.append(button);
+      }
+      return el('li', { className: ready ? 'ready' : '' }, icon(m.icon), body);
+    }));
   }
 
   let workInView = false;
@@ -216,12 +247,16 @@ window.App = (() => {
     update();
   }
 
-  function showPack() {
-    const data = collect();
-    $('pack-title').textContent = `Your pack is ready, ${data.name}`;
+  // Everything chosen, or just the one form given
+  function showPack(only) {
+    const forms = only ? [only] : pickedForms();
+    const data = collect(forms);
+    $('pack-title').textContent = only ? `Your form is ready, ${data.name}` : `Your pack is ready, ${data.name}`;
+    $('pack-lead').textContent = `Nothing has been sent yet. Work through the steps ${only ? 'below' : 'for each item below'}.`;
+    $('back').textContent = only && pickedForms().length > 1 ? 'Back to my other forms' : 'Change my details';
     $('pack-list').replaceChildren(
-      ...pickedForms().map(m => packItem(m, data)),
-      ...pickedLinks().map(linkItem));
+      ...forms.map(m => packItem(m, data)),
+      ...(only ? [] : pickedLinks().map(linkItem)));
     setView('pack');
     window.scrollTo(0, 0);
     $('pack-title').focus({ preventScroll: true });
@@ -252,6 +287,7 @@ window.App = (() => {
       try {
         const file = m.getFile ? m.getFile(data) : PDFEngine.toBlob(m.generatePDF(data));
         await Download.save(file, fileName);
+        made.set(m.id, answers(m));
         saved.textContent = `Downloaded: ${fileName}`;
       } catch (error) {
         console.error(error);
@@ -264,7 +300,7 @@ window.App = (() => {
 
     const copy = mailCopy(mail);
     const open = el('a', { className: 'button', href: EmailEngine.toMailto(mail), textContent: `Open the email to ${toName}` });
-    open.addEventListener('click', () => { copy.open = true; });
+    open.addEventListener('click', () => { copy.open = true; made.set(m.id, answers(m)); });
 
     const steps = m.pdfIsCopy
       ? [
@@ -314,6 +350,7 @@ window.App = (() => {
 
   function clearAll() {
     chosen.clear();
+    made.clear();
     [...SHARED, ...modules.flatMap(m => m.extraFields || [])].forEach(f => {
       $(f.id).value = f.value || '';
       showProblem(f, '');
