@@ -52,7 +52,7 @@
             <label class="row all links"><input type="checkbox" id="pick-all-links"><span class="row-text">Select all</span><span class="tick"></span></label>
           </fieldset>
         </div>
-        <p class="key">VHW: Victoria Hospital Wynberg</p>
+        <button type="button" id="abbreviations-open" class="button small on-sign" aria-haspopup="dialog">Abbreviations</button>
       </div>
     </section>
 
@@ -117,6 +117,24 @@
         <button value="keep" class="button quiet" autofocus>Keep my details</button>
         <button value="clear" class="button danger">Clear everything</button>
       </div>
+    </form>
+  </dialog>
+
+  <dialog id="abbreviations-dialog" aria-labelledby="abbreviations-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="abbreviations-title">Abbreviations</h2>
+      <dl class="abbreviations">
+        <dt>VHW</dt><dd>Victoria Hospital Wynberg</dd>
+        <dt>NHLS</dt><dd>National Health Laboratory Service</dd>
+        <dt>EMS</dt><dd>Emergency Medical Services</dd>
+        <dt>eCCR</dt><dd>Electronic Clinical Care Record</dd>
+        <dt>WCG</dt><dd>Western Cape Government</dd>
+        <dt>PACS</dt><dd>Picture Archiving and Communications System</dd>
+        <dt>HECTIS</dt><dd>Hospital Emergency Care Tracking Information System</dd>
+        <dt>SPV</dt><dd>Single Patient Viewer</dd>
+        <dt>CAReS</dt><dd>Clinical Appointment and Referral electronic Service</dd>
+      </dl>
     </form>
   </dialog>
 

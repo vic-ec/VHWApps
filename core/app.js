@@ -433,7 +433,7 @@ window.App = (() => {
     });
     ['back', 'back-below'].forEach(id => $(id).addEventListener('click', () => { setView('form'); $('work').scrollIntoView(); }));
     document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => $('clear-dialog').showModal()));
-    ['license', 'privacy'].forEach(name => {
+    ['license', 'privacy', 'abbreviations'].forEach(name => {
       const box = $(`${name}-dialog`);
       $(`${name}-open`).addEventListener('click', () => box.showModal());
       // A press outside the box closes it too

@@ -82,7 +82,8 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 .row.all:has(input:checked) .tick::after { border-color: var(--ink); }
 .row.all:has(input:indeterminate) .tick::after { content: ""; width: 14px; border-top: 3px solid #fff; }
 
-.key { margin-top: 20px; font-size: 1rem; }
+.abbreviations { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin-top: 14px; line-height: 1.35; }
+.abbreviations dt { font-weight: 600; }
 
 /* ── Form ── */
 #empty { max-width: var(--wide); margin: 0 auto; padding: 32px var(--gutter); color: var(--soft); }
