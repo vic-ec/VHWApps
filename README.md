@@ -29,6 +29,7 @@ A web page cannot attach a file to an email, so the steps tell people to attach 
 | X-Ray / PACS | Link to the online form |
 | HECTIS | Link to the registration portal |
 | Single Patient Viewer | Link to the online form |
+| CAReS | Link to the website |
 
 ---
 

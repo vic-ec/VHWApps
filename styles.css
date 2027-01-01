@@ -82,6 +82,8 @@ legend { padding: 0; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; 
 .row.all:has(input:checked) .tick::after { border-color: var(--ink); }
 .row.all:has(input:indeterminate) .tick::after { content: ""; width: 14px; border-top: 3px solid #fff; }
 
+.key { margin-top: 20px; font-size: 1rem; }
+
 /* ── Form ── */
 #empty { max-width: var(--wide); margin: 0 auto; padding: 32px var(--gutter); color: var(--soft); }
 #work { max-width: var(--wide); margin: 0 auto; padding: 40px var(--gutter) 24px; display: grid; gap: 40px; scroll-margin-top: 0; }

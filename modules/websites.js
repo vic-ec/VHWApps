@@ -15,7 +15,7 @@ App.register({
 App.register({
   id: 'pacs',
   title: 'X-Ray / PACS', short: 'PACS',
-  summary: 'Access VHW’s image viewing and PACS system',
+  summary: 'View imaging on VHW’s PACS system',
   icon: 'skeleton',
   link: { url: 'https://forms.office.com/r/G51c5syTNz', label: 'Open the PACS access request form' },
 });
@@ -45,4 +45,12 @@ App.register({
     label: 'Open the SPV access request form',
     warning: 'You need a WCG email address first. If you don’t have one, apply for WCG IT Network Access before this.',
   },
+});
+
+App.register({
+  id: 'cares',
+  title: 'CAReS', means: 'Clinical Appointment and Referral electronic Service',
+  summary: 'Make referrals easily across facilities',
+  icon: 'referral',
+  link: { url: 'https://cares.westerncape.gov.za', label: 'Open the CAReS website' },
 });
