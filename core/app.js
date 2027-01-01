@@ -73,7 +73,7 @@ window.App = (() => {
       });
       const row = el('label', { className: 'row' }, box, icon(m.icon),
         el('span', { className: 'row-text' },
-          el('strong', { textContent: m.title }),
+          el('strong', {}, m.title, ...(m.means ? [' ', el('span', { className: 'means', textContent: `(${m.means})` })] : [])),
           el('span', { textContent: m.summary })),
         el('span', { className: 'tick' }));
       $(m.link ? 'board-links' : 'board-forms').append(row);

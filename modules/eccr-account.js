@@ -210,7 +210,7 @@
 
   App.register({
     id: MODULE_ID,
-    title: 'eCCR',
+    title: 'eCCR', means: 'Electronic Clinical Care Record',
     summary: 'Access VHW patient records on eCCR',
     icon: 'clipboard',
     pack: 'PDF form and email',

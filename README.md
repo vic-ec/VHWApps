@@ -20,7 +20,7 @@ A web page cannot attach a file to an email, so the steps tell people to attach 
 
 | Item | What people get |
 |---|---|
-| NHLS Web Results | Pre-filled PDF + email to the supervisor |
+| NHLS TrakCare Web Results | Pre-filled PDF + email to the supervisor |
 | EMS Inter-Facility Transfer | Pre-filled PDF + email to the supervisor |
 | eCCR | Pre-filled PDF + email to the supervisor |
 | Hospital parking disc | Printable parking disc with their details, to print and cut out themselves |

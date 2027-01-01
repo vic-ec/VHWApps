@@ -2,8 +2,8 @@
 
 App.register({
   id: 'it',
-  title: 'WCG IT Network Access', short: 'WCG IT',
-  summary: 'Windows login, WCG email and internet access',
+  title: 'WCG IT Network Access', short: 'WCG IT', means: 'Western Cape Government',
+  summary: 'Microsoft 365 login and WCG email',
   icon: 'monitor',
   link: {
     url: 'https://itsm-itsr.westerncape.gov.za',

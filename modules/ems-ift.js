@@ -320,7 +320,7 @@
   App.register({
     id: MODULE_ID,
     title: 'EMS Inter-Facility Transfer', short: 'EMS IFT',
-    summary: 'Booking ambulance transfers (IFT)',
+    summary: 'Book ambulance transfers (IFTs) online',
     icon: 'ambulance',
     pack: 'PDF form and email',
     needs: ['title', 'name', 'surname', 'persal', 'mobile', 'email', 'supervisor', 'supervisorEmail'],

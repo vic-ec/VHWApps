@@ -290,8 +290,8 @@
 
   App.register({
     id: MODULE_ID,
-    title: 'NHLS Web Results', short: 'NHLS',
-    summary: 'Access lab results on NHLS TrakCare',
+    title: 'NHLS TrakCare Web Results', short: 'NHLS',
+    summary: 'View NHLS lab results online',
     icon: 'tube',
     pack: 'PDF form and email',
     needs: ['title', 'name', 'surname', 'persal', 'jobTitle', 'mpNumber', 'mobile', 'email', 'supervisor', 'supervisorEmail'],
