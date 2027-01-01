@@ -2,7 +2,7 @@
 
 App.register({
   id: 'it',
-  title: 'WCG IT Network Access', short: 'WCG IT', means: 'Western Cape Government',
+  title: 'WCG IT Network Access', short: 'WCG IT',
   summary: 'Microsoft 365 login and WCG email',
   icon: 'monitor',
   link: {
@@ -49,7 +49,7 @@ App.register({
 
 App.register({
   id: 'cares',
-  title: 'CAReS', means: 'Clinical Appointment and Referral electronic Service',
+  title: 'CAReS',
   summary: 'Make referrals easily across facilities',
   icon: 'referral',
   link: { url: 'https://cares.westerncape.gov.za', label: 'Open the CAReS website' },
