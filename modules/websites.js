@@ -23,7 +23,7 @@ App.register({
 App.register({
   id: 'hectis',
   title: 'HECTIS',
-  summary: '',
+  summary: 'Track patients through the EC, from registration to disposition',
   icon: 'board',
   link: {
     url: 'https://hectis-user-reg.westerncape.gov.za/ords/r/user_reg/a123/31',
